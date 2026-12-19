@@ -9,3 +9,4 @@
 | 3   | Структуры, методы и указатели              | [README](./practice-03/README.md) |
 | 4   | Интерфейсы, ошибки и консольное приложение | [README](./practice-04/README.md) |
 | 5   | Пакеты, Git, JSON и первые тесты           | [README](./practice-05/README.md) |
+| 6   | PostgreSQL, SQL и связанные таблицы        | [README](./practice-06/README.md) |
