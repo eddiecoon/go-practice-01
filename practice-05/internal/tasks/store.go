@@ -18,8 +18,6 @@ type Task struct {
 	Priority int    `json:"priority"`
 }
 
-// State contains both the tasks and the ID counter.
-// Keeping NextID prevents reusing IDs after deletion and restart.
 type State struct {
 	NextID int    `json:"next_id"`
 	Tasks  []Task `json:"tasks"`
@@ -82,7 +80,6 @@ func (s *MemoryStore) Snapshot() State {
 	return State{NextID: s.nextID, Tasks: s.List()}
 }
 
-// Restore checks persisted data BEFORE modifying the store.
 func (s *MemoryStore) Restore(state State) error {
 	if state.NextID < 1 {
 		return fmt.Errorf("next_id должен быть положительным: %w", ErrInvalid)

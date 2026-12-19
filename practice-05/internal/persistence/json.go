@@ -40,9 +40,6 @@ func Load(path string) (tasks.State, error) {
 	return state, nil
 }
 
-// TODO: validate the state, marshal it using encoding/json, save to a
-// temporary file in the same directory and replace the target using os.Rename.
-// Do not remove the old file before a successful temporary write.
 func Save(path string, state tasks.State) error {
 	store := tasks.NewMemoryStore()
 	if err := store.Restore(state); err != nil {
@@ -54,6 +51,9 @@ func Save(path string, state tasks.State) error {
 	}
 	data = append(data, '\n')
 	temp, err := os.CreateTemp(filepath.Dir(path), ".tasks-*.tmp")
+	if err != nil {
+		return fmt.Errorf("создание временного файла: %w", err)
+	}
 	tempPath := temp.Name()
 	defer os.Remove(tempPath)
 	defer temp.Close()
